@@ -1,0 +1,33 @@
+{
+  "name": "dsh-plugin-doctor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "插件体检：核对 profile 已安装依赖与 dsh.profile.bundles 的差集，找出装了没挂、挂了没装、入口/映射缺失、精确钉版拒绝、客户端未激活的插件。只读，不改任何插件。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}
